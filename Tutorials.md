@@ -2,7 +2,7 @@
 
 In this tutorial, you’ll learn how to implement a user interface for a chat features.
 
-Completed sample is listed on [[this repository](https://github.com/jaesung-0o0/ChatUI/wiki/github.com/jaesung-0o0/chatui-examples)](github.com/jaesung-0o0/chatui-examples) under the **main** branch.
+Completed sample is listed on [this repository](https://github.com/jaesung-0o0/ChatUI/wiki/github.com/jaesung-0o0/chatui-examples) under the **main** branch.
 
 This tutorials was built using:
 
@@ -13,7 +13,7 @@ Note that this tutorial assume a basic knowledge of SwiftUI. That said, let’s 
 
 ## Step 1. Import ChatUI
 
-You can import ChatUI via Swift Package Manager or by using Sources in [[GitHub repository](https://github.com/jaesung-0o0/chatui)](https://github.com/jaesung-0o0/chatui).
+You can import ChatUI via Swift Package Manager or by using Sources in [GitHub repository](https://github.com/jaesung-0o0/chatui).
 
 For this tutorial, I chose **Swift Package Manager** for my installation.
 
@@ -69,20 +69,20 @@ let appearance = Appearance(tint: {APP.MAIN.COLOR})
 
 ```swift
 ChatView()
-		.enviroment(\.appearance, appearance)
+    .enviroment(\.appearance, appearance)
 ```
 
 ### Use appearance
 
-When you want to access colors or fonts in `**Appearance**`, use `**@Enviroment(\.appearance)**`
+When you want to access colors or fonts in `Appearance`, use `@Enviroment(\.appearance)`
 
 ```swift
 @Environment(\.appearance) var appearance
 
 var body: some View {
-		Text("Start a New Chat")
-				.font(appearance.title)
-				.foregroundColor(appearance.tint)
+    Text("Start a New Chat")
+        .font(appearance.title)
+        .foregroundColor(appearance.tint)
 }
 ```
 
@@ -121,7 +121,7 @@ ChannelStack(dataModel.channel) {
 }
 ```
 
-`**ChannelStack**` provides `**ChannelInfoView**` automatically based on the given channel object. To customize the `**ChannelInfoView**` or layouts among the views in `**ChannelStack**` such as `**MessageList**` or `**MessageField**`, please use `**VStack**` and `**ToolbarItem**` instead.
+`ChannelStack` provides `ChannelInfoView` automatically based on the given channel object. To customize the `ChannelInfoView` or layouts among the views in `ChannelStack` such as `MessageList` or `MessageField`, please use `VStack` and `ToolbarItem` instead.
 
 ### Use `VStack` and `ChannelInfoView` instead
 
