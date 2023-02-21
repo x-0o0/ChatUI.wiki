@@ -49,12 +49,12 @@ struct User: UserProtocol {
 
 ```swift
 ChatView()
-		.enviromentObject(configuration)
+    .enviromentObject(configuration)
 ```
 
 ```swift
 MessageList(messages) { message in
-		MessageRow(message: message)
+    MessageRow(message: message)
 }
 .enviromentObject(configuration)
 ```
@@ -95,19 +95,19 @@ import ChatUI
 import SwiftUI
 
 class ChatModel: ObservableObject {
-		let channel: Channel
+    let channel: Channel
 
-		@Published var messages: [Message]
+    @Published var messages: [Message]
 
-		func sendMessage(forStyle style: MessageStyle) {
-				let sendingMessage = Message(..., style: style, ...)
-				messages.insert(sendingMessage, at: 0)
-				
-				// Send message by using chat SDK
-				YourChatSDK.sendMessage(...) {
-						// handle error / receipt status
-				}
-		}
+    func sendMessage(forStyle style: MessageStyle) {
+        let sendingMessage = Message(..., style: style, ...)
+        messages.insert(sendingMessage, at: 0)
+			
+        // Send message by using chat SDK
+        YourChatSDK.sendMessage(...) {
+            // handle error / receipt status
+        }
+    }
 }
 ```
 
@@ -115,9 +115,9 @@ class ChatModel: ObservableObject {
 
 ```swift
 ChannelStack(dataModel.channel) {
-		// Implement Step 6 here.
+    // Implement Step 6 here.
 
-		// Implement Step 7 here.
+    // Implement Step 7 here.
 }
 ```
 
@@ -127,19 +127,19 @@ ChannelStack(dataModel.channel) {
 
 ```swift
 VStack(spacing: 0) {
-		// Implement Step 6 here.
+    // Implement Step 6 here.
 
-		// Implement Step 7 here.
+    // Implement Step 7 here.
 }
 .toolbar {
-		// Channel Info View
-		ToolbarItem(placement: .navigationLeading) {
-				ChannelInfoView(
-						title: dataModel.channel.name,
-						subtitle: "This is Q&A channel. Feel free to ask and answer",
-						imageURL: {SOME.URL}
-				)
-		}
+    // Channel Info View
+    ToolbarItem(placement: .navigationLeading) {
+        ChannelInfoView(
+            title: dataModel.channel.name,
+            subtitle: "This is Q&A channel. Feel free to ask and answer",
+            imageURL: {SOME.URL}
+        )
+    }
 }
 ```
 
@@ -147,7 +147,7 @@ VStack(spacing: 0) {
 
 ```swift
 MessageList(dataModel.messages) { message in
-		MessageRow(message: message)
+    MessageRow(message: message)
 }
 ```
 
@@ -155,6 +155,6 @@ MessageList(dataModel.messages) { message in
 
 ```swift
 MessageField { messageStyle in
-		dataModel.sendMessage(forStyle: messageStyle)
+    dataModel.sendMessage(forStyle: messageStyle)
 }
 ```
