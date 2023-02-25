@@ -39,7 +39,29 @@ struct User: UserProtocol {
 
 ### MessageProtocol
 
+```swift
+struct Message: MessageProtocol {
+    var id: String
+    var sender: User
+    var sentAt: Double
+    var editedAt: Double?
+    var readReceipt: ReadReceipt
+    var style: MessageStyle
+}
+```
+
 ### ChannelProtocol
+
+```swift
+struct Channel: ChannelProtocol {
+    var id: String
+    var name: String
+    var imageURL: URL?
+    var members: [User]
+    var createdAt: Double
+    var lastMessage: Message?
+}
+```
 
 ## Step 3. Create ChatConfiguration
 
